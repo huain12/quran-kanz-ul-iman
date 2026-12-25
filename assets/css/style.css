@@ -31,6 +31,8 @@ h2.sec{color:var(--emerald);border-bottom:2px solid var(--gold);padding-bottom:6
 .ayah-num{color:var(--gold);font-size:.65em}
 .ur{font-family:'Noto Nastaliq Urdu',serif;font-size:var(--ur-size,21px);line-height:2.4;text-align:right;color:var(--muted);margin:10px 0 0}
 body.hide-ur .ur{display:none}
+.en{font-size:17px;line-height:1.75;text-align:left;color:var(--muted);margin:8px 0 0}
+body.hide-en .en{display:none}
 .ayah-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
 .ayah-actions button{background:none;border:1px solid var(--gold);color:var(--text);border-radius:999px;padding:7px 14px;cursor:pointer;font-size:14px}
 .ref{font-weight:700;color:var(--emerald2)}html.dark .ref{color:var(--gold2)}
