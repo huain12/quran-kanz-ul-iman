@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://huain12.github.io/quran-kanz-ul-iman/sitemap.xml
