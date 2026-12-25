@@ -87,20 +87,6 @@ if($('#searchInput')){let index=null;const out=$('#searchResults'),inp=$('#searc
  $('#searchClear')?.addEventListener('click',()=>{inp.value='';out.innerHTML='';inp.focus()});
  const q0=new URLSearchParams(location.search).get('q');if(q0){inp.value=q0;run()}}
 if('serviceWorker' in navigator){navigator.serviceWorker.register((window.QK_PRE||'')+'sw.js').catch(()=>{})}
-
-// modern UI: scroll reveal + reading progress (UI only, Quran text untouched)
-(function(){
- const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const bar=document.createElement('div');bar.id='readProgress';document.body.appendChild(bar);
- let ticking=false;
- addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{
-   const h=document.documentElement;const max=h.scrollHeight-innerHeight;
-   bar.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0)+')';ticking=false})},{passive:true});
- if(reduced||!('IntersectionObserver' in window))return;
- const targets=$$('.card,.result,h2.sec,.controls,.prevnext');
- targets.forEach((el,i)=>{el.classList.add('reveal');el.style.transitionDelay=(i%6)*60+'ms'});
- const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -30px 0px'});
- targets.forEach(el=>io.observe(el));
- // safety: kuch bhi hidden na rahe
- setTimeout(()=>$$('.reveal:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add('in')}),2500);
-})();
+// reading progress (halka, rAF-throttled)
+(function(){var bar=document.createElement('div');bar.id='readProgress';document.body.appendChild(bar);var ticking=false;
+addEventListener('scroll',function(){if(ticking)return;ticking=true;requestAnimationFrame(function(){var h=document.documentElement,max=h.scrollHeight-innerHeight;bar.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0)+')';ticking=false})},{passive:true})})();
