@@ -55,3 +55,68 @@ footer{text-align:center;padding:30px 16px 10px;color:var(--muted);font-size:14p
 mark{background:var(--gold2);color:#231a02}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{.top,.bottomnav,.player,.controls,.ayah-actions,footer{display:none!important}body{padding:0;background:#fff}.ayah{break-inside:avoid;border:none}}
+
+/* ===== Modern UI + animation layer (Dec 25) — transform/opacity only ===== */
+:root{--glass:rgba(255,253,246,.72);--shadow:0 18px 40px rgba(6,78,59,.16);--ease:cubic-bezier(.22,1,.36,1)}
+html.dark{--glass:rgba(18,36,27,.72);--shadow:0 18px 40px rgba(0,0,0,.45)}
+html{scroll-behavior:smooth}
+body{background:linear-gradient(180deg,var(--ivory),#f3ead2 55%,var(--ivory));background-attachment:fixed}
+html.dark body{background:linear-gradient(180deg,#0b1712,#0e2018 55%,#0b1712)}
+body::before{animation:patternDrift 60s linear infinite}
+@keyframes patternDrift{from{transform:translate3d(0,0,0)}to{transform:translate3d(44px,44px,0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes heroGlow{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:.95;transform:scale(1.12)}}
+@keyframes goldShine{from{background-position:0% 50%}to{background-position:200% 50%}}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-9px) rotate(6deg)}}
+@keyframes shimmer{from{background-position:-400px 0}to{background-position:400px 0}}
+@keyframes popIn{0%{opacity:0;transform:scale(.92) translateY(14px)}100%{opacity:1;transform:none}}
+@keyframes pulseRing{0%{box-shadow:0 0 0 0 rgba(201,162,39,.55)}100%{box-shadow:0 0 0 16px rgba(201,162,39,0)}}
+main{animation:fadeUp .65s var(--ease) both}
+.top{backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);background:linear-gradient(90deg,rgba(6,78,59,.92),rgba(8,63,48,.92));box-shadow:0 8px 28px rgba(6,78,59,.28)}
+.logo-mark{display:inline-block;animation:floaty 5s ease-in-out infinite;text-shadow:0 0 18px rgba(231,198,90,.8)}
+.mainnav a{position:relative;padding:6px 2px;transition:color .25s}
+.mainnav a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.mainnav a:hover{color:var(--gold2)}.mainnav a:hover::after{transform:scaleX(1)}
+.icon-btn{transition:transform .3s var(--ease),background .3s}.icon-btn:hover{transform:rotate(24deg) scale(1.1);background:rgba(201,162,39,.35)}
+.hero{position:relative;overflow:hidden;box-shadow:var(--shadow);background:linear-gradient(180deg,rgba(201,162,39,.20),var(--glass));backdrop-filter:blur(10px)}
+.hero::before{content:"۞";position:absolute;top:-38px;right:-18px;font-size:190px;color:var(--gold);opacity:.14;animation:floaty 9s ease-in-out infinite;pointer-events:none}
+.hero::after{content:"";position:absolute;inset:auto -20% -55% -20%;height:70%;background:radial-gradient(ellipse at center,rgba(231,198,90,.5),transparent 65%);animation:heroGlow 6s ease-in-out infinite;pointer-events:none}
+.hero>*{position:relative;z-index:1;animation:fadeUp .8s var(--ease) both}
+.hero>*:nth-child(2){animation-delay:.08s}.hero>*:nth-child(3){animation-delay:.16s}.hero>*:nth-child(4){animation-delay:.24s}.hero>*:nth-child(5){animation-delay:.32s}.hero>*:nth-child(6){animation-delay:.4s}.hero>*:nth-child(7){animation-delay:.48s}
+.hero h1{background:linear-gradient(90deg,var(--emerald),var(--gold),var(--emerald2),var(--gold));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:goldShine 7s linear infinite}
+html.dark .hero h1{background:linear-gradient(90deg,var(--gold2),#fff3cf,var(--gold),var(--gold2));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{position:relative;overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s;box-shadow:0 10px 24px rgba(6,78,59,.22)}
+.btn::after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .55s var(--ease)}
+.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 16px 34px rgba(6,78,59,.3)}
+.btn:hover::after{left:130%}
+.btn:active{transform:scale(.96)}
+.btn.gold{animation:pulseRing 2.6s ease-out infinite}
+.searchbox input{transition:box-shadow .3s,transform .3s;background:var(--glass);backdrop-filter:blur(8px)}
+.searchbox input:focus{outline:none;box-shadow:0 0 0 4px rgba(201,162,39,.35),0 14px 30px rgba(6,78,59,.18);transform:translateY(-2px)}
+.card{background:var(--glass);backdrop-filter:blur(10px);box-shadow:0 8px 22px rgba(6,78,59,.08);transition:transform .38s var(--ease),box-shadow .38s,border-color .38s}
+.card:hover{transform:translateY(-7px) scale(1.015);box-shadow:0 22px 44px rgba(6,78,59,.2),0 0 0 1px var(--gold)}
+.card .num{transition:transform .4s var(--ease);box-shadow:0 6px 16px rgba(6,78,59,.35)}
+.card:hover .num{transform:rotate(-10deg) scale(1.14)}
+.card .ar-name{transition:transform .4s var(--ease)}.card:hover .ar-name{transform:scale(1.08)}
+.card .acts a{transition:letter-spacing .3s,color .3s}.card .acts a:hover{letter-spacing:.4px;color:var(--gold)}
+.ayah{background:var(--glass);backdrop-filter:blur(8px);box-shadow:0 8px 22px rgba(6,78,59,.07);transition:border-color .35s,box-shadow .35s}
+.ayah:hover{border-color:var(--gold);box-shadow:0 16px 36px rgba(6,78,59,.14)}
+.ayah.playing{animation:pulseRing 1.8s ease-out infinite}
+.ayah-actions button,.controls button{transition:transform .25s var(--ease),background .25s,color .25s}
+.ayah-actions button:hover,.controls button:hover{background:var(--gold);color:#231a02;transform:translateY(-2px)}
+.ayah-actions button:active,.controls button:active{transform:scale(.93)}
+.controls{background:var(--glass);backdrop-filter:blur(14px);box-shadow:var(--shadow)}
+.result{background:var(--glass);backdrop-filter:blur(8px);animation:popIn .45s var(--ease) both;transition:transform .3s var(--ease),box-shadow .3s}
+.result:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(6,78,59,.16)}
+.prevnext a{transition:transform .3s var(--ease)}.prevnext a:hover{transform:translateY(-3px)}
+.bottomnav{backdrop-filter:blur(16px);background:rgba(6,78,59,.94);box-shadow:0 -10px 30px rgba(6,78,59,.3)}
+.bottomnav a{transition:transform .3s var(--ease),color .3s}.bottomnav a:hover,.bottomnav a:active{transform:translateY(-4px) scale(1.12);color:var(--gold2)}
+.player{backdrop-filter:blur(16px);background:rgba(8,63,48,.94);box-shadow:0 -12px 34px rgba(0,0,0,.3);animation:popIn .4s var(--ease) both}
+.player button{transition:transform .25s var(--ease),background .25s}.player button:hover{transform:scale(1.14);background:rgba(201,162,39,.3)}
+#pPlay{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#231a02;font-weight:700}
+.reveal{opacity:0;transform:translateY(26px)}
+.reveal.in{opacity:1;transform:none;transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.skeleton{background:linear-gradient(90deg,var(--border) 25%,var(--glass) 50%,var(--border) 75%);background-size:800px 100%;animation:shimmer 1.4s linear infinite;border-radius:14px;min-height:90px}
+#readProgress{position:fixed;top:0;left:0;height:4px;width:100%;z-index:60;background:linear-gradient(90deg,var(--gold),var(--gold2),var(--emerald2));transform-origin:left;transform:scaleX(0)}
+h2.sec{position:relative}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
